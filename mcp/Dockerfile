@@ -1,11 +1,11 @@
 ARG PACKAGE=@ferrgrowth/mcp
 
-FROM node:24-alpine AS build
+FROM node:26-alpine AS build
 ARG PACKAGE
 WORKDIR /app
 ENV HUSKY=0 \
     CI=true
-RUN corepack enable
+RUN npm install -g corepack@0.37.0 && corepack enable
 COPY pnpm-workspace.yaml pnpm-lock.yaml package.json ./
 RUN pnpm fetch
 COPY packages packages
@@ -13,7 +13,7 @@ RUN pnpm install --frozen-lockfile --offline
 RUN pnpm run build
 RUN pnpm --filter "${PACKAGE}" deploy --prod --legacy /out
 
-FROM node:24-alpine
+FROM node:26-alpine
 WORKDIR /app
 ENV NODE_ENV=production \
     FERRLABS_MCP_MODE=http \
