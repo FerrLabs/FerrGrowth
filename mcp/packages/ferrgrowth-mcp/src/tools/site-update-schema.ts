@@ -21,7 +21,7 @@ const colorsSchema = z.object({
   muted: z.string(),
 });
 
-export const themeSchema = z
+const themeSchema = z
   .object({
     colors: colorsSchema,
     spacing: z.object({ sm: z.number(), md: z.number(), lg: z.number(), xl: z.number() }),

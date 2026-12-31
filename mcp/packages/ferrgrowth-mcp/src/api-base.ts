@@ -1,12 +1,12 @@
 import { z } from 'zod';
 import { ApiRequestError, apiRequest } from '@ferrlabs/mcp-core';
 
-export const GROWTH_API_URL = process.env.FERRGROWTH_API_URL ?? 'https://api.ferrgrowth.com';
+const GROWTH_API_URL = process.env.FERRGROWTH_API_URL ?? 'https://api.ferrgrowth.com';
 
 const API_VERSION_HEADER = 'x-ferrgrowth-api-version';
 const ORG_HEADER = 'x-ferrgrowth-org';
 
-export const GROWTH_API_VERSION = process.env.FERRGROWTH_API_VERSION ?? '2026-08-04';
+const GROWTH_API_VERSION = process.env.FERRGROWTH_API_VERSION ?? '2026-08-04';
 
 export const orgIdSchema = z
   .guid()

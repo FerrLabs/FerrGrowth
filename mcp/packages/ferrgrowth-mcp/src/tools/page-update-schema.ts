@@ -37,7 +37,7 @@ const BLOCK_KINDS = [
   'divider, spacer: no required props',
 ].join('\n');
 
-export const blockSchema = z.object({
+const blockSchema = z.object({
   id: z.string().min(1).optional().describe('Block id. Generated when omitted.'),
   kind: z.string().min(1),
   props: z.record(z.string(), z.unknown()),
@@ -48,8 +48,6 @@ export const blockSchema = z.object({
       'Per-block BlockStyle (bg, fg, fontFamily, padding, border, shadow, anchorX, anchorY, overflow, responsive, ...).',
     ),
 });
-
-export type BlockInput = z.infer<typeof blockSchema>;
 
 export const updatePageFields = {
   title: z.string().min(1).max(200).optional(),
